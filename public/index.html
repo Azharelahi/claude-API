@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Email Reply Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+  </div>
+  <div class="app">
+    <header class="hero">
+      <p class="eyebrow">Powered by OpenAI</p>
+      <h1>Email Reply <span class="accent">Generator</span></h1>
+      <p class="lede">Paste an email, pick a tone, and get a polished reply in real time.</p>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <label class="label" for="email">Original email</label>
+          <span class="meta" id="charCount">0 chars</span>
+        </div>
+        <textarea id="email" class="input area" placeholder="Paste the email you want to reply to..."></textarea>
+
+        <div class="controls">
+          <div class="field">
+            <label class="label" for="tone">Tone</label>
+            <select id="tone" class="input">
+              <option value="professional" selected>Professional</option>
+              <option value="friendly">Friendly</option>
+              <option value="concise">Concise</option>
+              <option value="formal">Formal</option>
+              <option value="empathetic">Empathetic</option>
+              <option value="assertive">Assertive</option>
+            </select>
+          </div>
+          <div class="field grow">
+            <label class="label" for="instructions">Extra instructions <span class="muted">(optional)</span></label>
+            <input id="instructions" class="input" type="text" placeholder="e.g. decline politely, suggest Tuesday 3pm" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" class="btn primary">
+            <span class="btn-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 4.9L20 8l-4 3.9.9 5.6-4.9-2.6L7.1 17.5 8 11.9 4 8l5.6-1.1L12 2z"/></svg>
+            </span>
+            Generate reply
+          </button>
+          <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+        <p class="hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <label class="label" for="output">Suggested reply</label>
+          <div class="head-actions">
+            <button id="copyBtn" class="btn small" type="button" disabled>Copy</button>
+          </div>
+        </div>
+        <textarea id="output" class="input area output" placeholder="Your reply will appear here..." readonly></textarea>
+        <p class="footnote">Review before sending. AI can make mistakes.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Runs locally</span>
+      <span class="dot"></span>
+      <span>Your API key stays on the server</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
