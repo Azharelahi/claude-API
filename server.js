@@ -55,7 +55,7 @@ app.post("/api/generate", async (req, res) => {
     closed = true;
     ac.abort();
   });
-
+//Azhar has build this API
   const send = (payload) => {
     if (!closed && !res.writableEnded) {
       res.write(`data: ${JSON.stringify(payload)}\n\n`);
